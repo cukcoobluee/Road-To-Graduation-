@@ -1,0 +1,110 @@
+/* Road To Graduation — clean blue dashboard-inspired public theme */
+:root {
+    --rtg-blue: #3563e9;
+    --rtg-blue-dark: #244fc9;
+    --rtg-blue-soft: #eaf0ff;
+    --rtg-bg: #f5f7fc;
+    --rtg-ink: #273449;
+    --rtg-muted: #7c8799;
+    --rtg-border: #edf0f6;
+    --rtg-shadow: 0 12px 32px rgba(35, 55, 95, .055);
+}
+html { scroll-padding-top: 105px; }
+body.rtg-user-body {
+    margin: 0;
+    color: var(--rtg-ink);
+    background: var(--rtg-bg) !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    line-height: 1.6;
+}
+.rtg-header {
+    position: sticky; top: 0; z-index: 100;
+    padding: 12px clamp(14px, 3vw, 42px);
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid rgba(230,235,245,.9);
+    backdrop-filter: blur(16px);
+}
+.rtg-header-inner {
+    max-width: 1480px; min-height: 66px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 22px;
+}
+.rtg-brand { display:flex; align-items:center; gap:11px; text-decoration:none!important; flex-shrink:0; }
+.rtg-brand-mark {
+    width:43px;height:43px;border-radius:15px;display:grid;place-items:center;
+    color:white;background:linear-gradient(145deg,#4777f3,#2d56d9);
+    box-shadow:0 7px 16px rgba(53,99,233,.2);
+}
+.rtg-brand-mark .material-symbols-outlined {font-size:23px}
+.rtg-brand-copy {display:flex;flex-direction:column;line-height:1.2}
+.rtg-brand-copy strong {font-size:15px;letter-spacing:-.35px;color:#263650;font-weight:750}
+.rtg-brand-copy small {font-size:10px;color:#98a2b3;margin-top:5px;letter-spacing:.025em}
+.rtg-nav {display:flex;align-items:center;justify-content:center;gap:5px;flex:1}
+.rtg-nav-link {
+    display:inline-flex;align-items:center;gap:7px;padding:11px 14px;border-radius:12px;
+    color:#667287;text-decoration:none!important;font-size:13px;font-weight:600;white-space:nowrap;
+    transition:background .2s,color .2s,transform .2s;
+}
+.rtg-nav-link .material-symbols-outlined {font-size:18px}
+.rtg-nav-link:hover {background:#f3f6fd;color:var(--rtg-blue)}
+.rtg-nav-link.is-active {background:var(--rtg-blue-soft);color:var(--rtg-blue)}
+.rtg-header-actions {display:flex;align-items:center;gap:9px;flex-shrink:0}
+.rtg-login-link,.rtg-admin-link {
+    display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:12px;
+    font-size:12px;font-weight:700;text-decoration:none!important;white-space:nowrap;
+}
+.rtg-login-link {color:#52617a;background:#f5f7fb}
+.rtg-login-link:hover {color:var(--rtg-blue);background:var(--rtg-blue-soft)}
+.rtg-admin-link {color:white;background:var(--rtg-blue);box-shadow:0 5px 12px rgba(53,99,233,.16)}
+.rtg-admin-link:hover {background:var(--rtg-blue-dark);color:white}
+.rtg-header-actions .material-symbols-outlined {font-size:18px}
+.rtg-user-main {width:100%;padding-top:24px;background:var(--rtg-bg)}
+/* Make existing public page layouts feel like one consistent product */
+.rtg-user-main h1,.rtg-user-main h2,.rtg-user-main h3 {
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;
+    letter-spacing:-.035em;
+}
+.rtg-user-main h1 {font-weight:750!important}
+.rtg-user-main h2,.rtg-user-main h3 {font-weight:700!important}
+.rtg-user-main [class*="rounded-xl"],.rtg-user-main [class*="rounded-2xl"] {
+    border-radius:20px;
+}
+.rtg-user-main [class*="shadow-sm"],.rtg-user-main [class*="shadow-md"] {
+    box-shadow:var(--rtg-shadow);
+}
+.rtg-user-main a {transition:color .18s ease,background .18s ease,border-color .18s ease}
+.rtg-user-main input,.rtg-user-main select,.rtg-user-main textarea {
+    border-radius:12px!important;
+}
+.rtg-user-main button {transition:all .18s ease}
+.rtg-user-main img {max-width:100%}
+.rtg-user-main [class*="bg-surface-container-lowest"] {
+    border:1px solid rgba(228,233,243,.85);
+}
+.rtg-user-main [class*="text-primary"] { }
+.rtg-user-main .font-headline-xl,.rtg-user-main .font-headline-lg,
+.rtg-user-main .font-headline-md,.rtg-user-main .font-headline-sm {
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;
+}
+.rtg-user-main [class*="bg-primary-container"] {background-color:var(--rtg-blue)!important}
+.rtg-user-main [class*="text-on-primary"] {color:#fff!important}
+.rtg-user-main [class*="bg-primary"]:not([class*="bg-primary-fixed"]) { }
+.rtg-user-main a:focus-visible,.rtg-user-main button:focus-visible,
+.rtg-header a:focus-visible {outline:3px solid rgba(53,99,233,.28);outline-offset:3px}
+@media(max-width:1050px) {
+    .rtg-header-inner {flex-wrap:wrap;gap:10px}
+    .rtg-nav {order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;padding:2px 0 5px}
+    .rtg-nav-link {padding:9px 12px}
+    .rtg-header {padding-top:9px;padding-bottom:8px}
+}
+@media(max-width:560px) {
+    .rtg-brand-copy small {display:none}
+    .rtg-brand-copy strong {font-size:13px}
+    .rtg-brand-mark {width:38px;height:38px;border-radius:12px}
+    .rtg-header-actions {margin-left:auto}
+    .rtg-login-link,.rtg-admin-link {padding:9px 10px;font-size:11px}
+    .rtg-header-actions .material-symbols-outlined {font-size:16px}
+    .rtg-nav {gap:2px}
+    .rtg-nav-link {font-size:11px;padding:8px 10px;gap:5px}
+    .rtg-nav-link .material-symbols-outlined {font-size:16px}
+    .rtg-user-main {padding-top:14px}
+}
