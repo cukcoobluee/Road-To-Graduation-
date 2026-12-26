@@ -10,7 +10,10 @@ class Card extends Model
         'category',
         'name',
         'faculty',
+        'nickname',
         'buff',
+        'value',
+        'stars',
         'effect',
         'task',
         'price',
@@ -18,5 +21,11 @@ class Card extends Model
         'reward_amount',
         'description',
         'image',
+    ];
+
+    protected $casts = [
+        'stars' => 'integer',
+        'price' => 'integer',
+        'reward_amount' => 'integer',
     ];
 }

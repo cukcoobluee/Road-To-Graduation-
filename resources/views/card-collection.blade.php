@@ -9,7 +9,7 @@
 
         <div class="pointer-events-none absolute left-1/2 top-10 -z-10 h-72 w-3/4 -translate-x-1/2 rounded-full bg-blue-100/70 blur-3xl"></div>
 
-        {{-- BREADCRUMB --}}
+        {{-- ================= BREADCRUMB ================= --}}
         <nav class="mb-5 flex items-center gap-2 text-sm text-slate-500">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-1 hover:text-blue-700">
                 <span class="material-symbols-outlined text-base">home</span>
@@ -19,7 +19,7 @@
             <span class="font-semibold text-blue-700">Card Collection</span>
         </nav>
 
-        {{-- HEADER --}}
+        {{-- ================= HEADER ================= --}}
         <header class="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
                 <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
@@ -40,6 +40,7 @@
                 <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
                     <span class="material-symbols-outlined text-2xl">style</span>
                 </div>
+
                 <div>
                     <p class="text-xs font-medium text-slate-500">Total seluruh kartu</p>
                     <p class="text-2xl font-extrabold text-slate-900">
@@ -50,10 +51,11 @@
             </div>
         </header>
 
-        {{-- CATEGORY SUMMARY --}}
+        {{-- ================= CATEGORY SUMMARY ================= --}}
         <section class="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
 
             @foreach($categories as $category)
+
                 <button type="button"
                     class="category-summary group rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
                     data-category="{{ $category['name'] }}">
@@ -79,12 +81,14 @@
                     <p class="mt-1 text-xs leading-5 text-slate-500">
                         {{ $category['description'] }}
                     </p>
+
                 </button>
+
             @endforeach
 
         </section>
 
-        {{-- MAIN CATALOG --}}
+        {{-- ================= MAIN CATALOG ================= --}}
         <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-6">
 
             <div class="mb-5 flex flex-col gap-4">
@@ -94,6 +98,7 @@
                         <h2 class="text-xl font-extrabold text-slate-900">
                             Jelajahi Kartu
                         </h2>
+
                         <p class="mt-1 text-sm text-slate-500">
                             Pilih kategori untuk melihat informasi kartu.
                         </p>
@@ -104,107 +109,137 @@
                             search
                         </span>
 
-                        <input id="cardSearch" type="search"
+                        <input id="cardSearch"
+                            type="search"
                             placeholder="Cari nama kartu atau kemampuan..."
                             class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100">
                     </div>
                 </div>
 
-                {{-- CATEGORY TABS --}}
+                {{-- ================= CATEGORY TABS ================= --}}
                 <div class="flex flex-wrap gap-2" id="categoryTabs">
 
-                    <button type="button" data-filter="All"
+                    <button type="button"
+                        data-filter="All"
                         class="category-tab rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white">
                         Semua Kartu
                     </button>
 
                     @foreach($categories as $category)
+
                         <button type="button"
                             data-filter="{{ $category['name'] }}"
                             class="category-tab rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-blue-100">
                             {{ $category['name'] }}
                         </button>
+
                     @endforeach
 
                 </div>
 
-                {{-- FACULTY FILTER --}}
+                {{-- ================= FACULTY FILTER ================= --}}
                 <div id="facultyFilters" class="flex flex-wrap items-center gap-2">
 
                     <span class="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">
                         Fakultas:
                     </span>
 
-                    <button type="button" data-faculty="All"
+                    <button type="button"
+                        data-faculty="All"
                         class="faculty-tab rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">
                         Semua
                     </button>
 
                     @foreach(['FIF','FIT','FIK','FKS','FRI','FTE','FK','FEB'] as $faculty)
+
                         <button type="button"
                             data-faculty="{{ $faculty }}"
                             class="faculty-tab rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-blue-100 hover:text-blue-700">
                             {{ $faculty }}
                         </button>
+
                     @endforeach
 
                 </div>
 
             </div>
 
-            {{-- CARD GRID --}}
+            {{-- ================= CARD GRID ================= --}}
             <div id="cardGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
                 @foreach($cards as $card)
 
                     @php
-                        // Warna placeholder (jika kartu belum punya gambar)
                         $placeholder = [
-                            'Action Card'    => ['from-amber-100 to-orange-100',  'text-amber-400',   'bolt'],
-                            'Item Card'      => ['from-emerald-100 to-teal-100',  'text-emerald-400', 'inventory_2'],
-                            'Mission Card'   => ['from-blue-100 to-indigo-100',   'text-blue-400',    'assignment'],
-                            'Character Card' => ['from-violet-100 to-indigo-100', 'text-violet-400',  'person'],
+                            'Action Card' => [
+                                'from-amber-100 to-orange-100',
+                                'text-amber-400',
+                                'bolt'
+                            ],
+                            'Item Card' => [
+                                'from-emerald-100 to-teal-100',
+                                'text-emerald-400',
+                                'inventory_2'
+                            ],
+                            'Mission Card' => [
+                                'from-blue-100 to-indigo-100',
+                                'text-blue-400',
+                                'assignment'
+                            ],
+                            'Character Card' => [
+                                'from-violet-100 to-indigo-100',
+                                'text-violet-400',
+                                'person'
+                            ],
                         ];
-                        [$bgGradient, $iconColor, $iconName] = $placeholder[$card->category] ?? $placeholder['Character Card'];
 
-                        // Teks utama + kotak info, tergantung kategori
+                        [$bgGradient, $iconColor, $iconName] =
+                            $placeholder[$card->category] ?? $placeholder['Character Card'];
+
+                        $infoIcon = null;
+                        $infoText = null;
+                        $pill = $card->category;
+
                         switch ($card->category) {
+
                             case 'Character Card':
-                                $summary  = $card->description ?: $card->effect;
+                                $summary = $card->description ?: $card->effect;
                                 $infoIcon = 'auto_awesome';
-                                $infoText = $card->buff ? '<strong>Buff:</strong> ' . e($card->buff) : null;
-                                $pill     = $card->faculty ?: 'Character';
-                                $extra    = 'Buff: ' . ($card->buff ?: '-');
-                                $detail   = $card->effect;
+                                $infoText = $card->buff
+                                    ? '<strong>Buff:</strong> ' . e($card->buff)
+                                    : null;
+                                $pill = $card->faculty ?: 'Character';
                                 break;
+
                             case 'Item Card':
-                                $summary  = $card->effect ?: $card->description;
+                                $summary = $card->effect ?: $card->description;
                                 $infoIcon = 'payments';
-                                $infoText = $card->price !== null ? '<strong>Harga:</strong> ' . e($card->price) . ' Koin' : null;
-                                $pill     = 'Item Card';
-                                $extra    = 'Harga: ' . ($card->price ?? '-') . ' Koin';
-                                $detail   = $card->effect;
+                                $infoText = $card->price !== null
+                                    ? '<strong>Harga:</strong> ' . e($card->price) . ' Koin'
+                                    : null;
                                 break;
+
                             case 'Mission Card':
-                                $summary  = $card->task ?: $card->description;
+                                $summary = $card->task ?: $card->description;
                                 $infoIcon = 'emoji_events';
-                                $infoText = $card->reward_amount ? '<strong>Hadiah:</strong> ' . e($card->reward_amount) . ' ' . e($card->reward_type) : null;
-                                $pill     = 'Mission Card';
-                                $extra    = 'Hadiah: ' . ($card->reward_amount ?? '-') . ' ' . ($card->reward_type ?? '');
-                                $detail   = $card->task;
+                                $infoText = $card->reward_amount
+                                    ? '<strong>Hadiah:</strong> ' . e($card->reward_amount) . ' ' . e($card->reward_type)
+                                    : null;
                                 break;
-                            default: // Action Card
-                                $summary  = $card->effect ?: $card->description;
-                                $infoIcon = null;
-                                $infoText = null;
-                                $pill     = 'Action Card';
-                                $extra    = '';
-                                $detail   = $card->effect;
+
+                            default:
+                                $summary = $card->effect ?: $card->description;
                         }
 
                         $searchText = strtolower(implode(' ', array_filter([
-                            $card->name, $card->category, $card->faculty, $card->buff,
-                            $card->effect, $card->task, $card->description,
+                            $card->name,
+                            $card->category,
+                            $card->faculty,
+                            $card->nickname ?? '',
+                            $card->buff,
+                            $card->effect,
+                            $card->task,
+                            $card->description,
                         ])));
                     @endphp
 
@@ -216,48 +251,301 @@
 
                         {{-- GAMBAR + NAMA --}}
                         <div class="relative h-72 overflow-hidden bg-gradient-to-br {{ $bgGradient }}">
+
                             @if($card->image)
+
                                 <img src="{{ asset('storage/' . $card->image) }}"
-                                     alt="{{ $card->name }}"
-                                     class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105">
+                                    alt="{{ $card->name }}"
+                                    class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105">
+
                             @else
+
                                 <div class="flex h-full items-center justify-center">
-                                    <span class="material-symbols-outlined text-7xl {{ $iconColor }}">{{ $iconName }}</span>
+                                    <span class="material-symbols-outlined text-7xl {{ $iconColor }}">
+                                        {{ $iconName }}
+                                    </span>
                                 </div>
+
                             @endif
 
                             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F1F45]/90 to-transparent p-5 pt-12">
                                 <span class="rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-[#26344A]">
                                     {{ $pill }}
                                 </span>
-                                <h3 class="mt-2 text-xl font-bold text-white">{{ $card->name }}</h3>
+
+                                <h3 class="mt-2 text-xl font-bold text-white">
+                                    {{ $card->name }}
+                                </h3>
                             </div>
+
                         </div>
 
                         {{-- INFORMASI --}}
                         <div class="flex flex-1 flex-col p-5">
+
                             <p class="line-clamp-2 text-sm leading-6 text-gray-500">
                                 {{ $summary ?: 'Belum ada deskripsi.' }}
                             </p>
 
                             @if($infoText)
+
                                 <p class="mt-3 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-gray-700">
-                                    <span class="material-symbols-outlined text-base text-amber-500">{{ $infoIcon }}</span>
+                                    <span class="material-symbols-outlined text-base text-amber-500">
+                                        {{ $infoIcon }}
+                                    </span>
                                     <span>{!! $infoText !!}</span>
                                 </p>
+
                             @endif
 
                             <div class="mt-auto pt-4">
                                 <button type="button"
                                     class="detail-button block w-full rounded-xl bg-[#F3F5FA] py-2.5 text-center text-sm font-semibold text-[#3563F5] hover:bg-[#3563F5] hover:text-white"
-                                    data-title="{{ $card->name }}"
-                                    data-subtitle="{{ $card->category }}{{ $card->faculty ? ' • ' . $card->faculty : '' }}"
-                                    data-effect="{{ $detail ?: $card->description ?: 'Belum ada informasi tambahan.' }}"
-                                    data-extra="{{ $extra }}">
+                                    data-card-id="{{ $card->id }}">
                                     Lihat Detail
                                 </button>
                             </div>
+
                         </div>
+                        {{-- DATA DETAIL POPUP --}}
+                        <template id="card-detail-{{ $card->id }}">
+                        
+                            <article class="grid grid-cols-1 overflow-hidden rounded-2xl bg-white md:grid-cols-2">
+                        
+                                {{-- GAMBAR --}}
+                                <div class="min-h-80 bg-gradient-to-br from-blue-100 to-sky-100">
+                        
+                                    @if($card->image)
+                        
+                                        <img src="{{ asset('storage/' . $card->image) }}"
+                                             alt="{{ $card->name }}"
+                                             class="h-full w-full object-cover">
+                        
+                                    @else
+                        
+                                        <div class="flex h-full min-h-80 items-center justify-center">
+                                            <span class="material-symbols-outlined text-7xl text-blue-600">
+                                                {{ $iconName }}
+                                            </span>
+                                        </div>
+                        
+                                    @endif
+                        
+                                </div>
+                        
+                                {{-- INFORMASI --}}
+                                <div class="p-6 md:p-8">
+                        
+                                    {{-- KATEGORI --}}
+                                    <span class="rounded-full bg-blue-100 px-3 py-1.5 text-xs font-extrabold text-blue-700">
+                                        {{ $card->category }}
+                                    </span>
+                        
+                                    {{-- NAMA KARTU --}}
+                                    <h1 class="mt-4 text-3xl font-extrabold text-slate-900">
+                                        {{ $card->name }}
+                                    </h1>
+                        
+                                    {{-- CHARACTER CARD --}}
+                                    @if($card->category === 'Character Card')
+                        
+                                        {{-- FAKULTAS --}}
+                                        @if($card->faculty)
+                                            <p class="mt-1 text-sm font-bold text-blue-600">
+                                                Fakultas: {{ $card->faculty }}
+                                            </p>
+                                        @endif
+                        
+                                        {{-- JULUKAN --}}
+                                        <div class="mt-5 rounded-xl bg-blue-50 p-4">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-blue-500">
+                                                Julukan Karakter
+                                            </p>
+                        
+                                            <p class="mt-1 font-extrabold text-blue-800">
+                                                {{ $card->nickname ?: '-' }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                        {{-- SKILL --}}
+                                        <div class="mt-5">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                Skill Karakter
+                                            </p>
+                        
+                                            <p class="mt-1 text-sm leading-6 text-slate-700">
+                                                {{ $card->buff ?: 'Belum ada skill karakter.' }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                    @endif
+                        
+                                    {{-- MISSION CARD --}}
+                                    @if($card->category === 'Mission Card')
+                        
+                                        <div class="mt-5 rounded-xl bg-blue-50 p-4">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-blue-500">
+                                                Hadiah
+                                            </p>
+                        
+                                            <p class="mt-1 font-extrabold text-blue-800">
+                                                {{ $card->reward_amount ?? '-' }}
+                                                {{ $card->reward_type }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                        <div class="mt-5">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                Syarat Misi
+                                            </p>
+                        
+                                            <p class="mt-1 text-sm leading-6 text-slate-700">
+                                                {{ $card->task ?: 'Belum ada syarat misi.' }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                    @endif
+                        
+                                    {{-- ACTION CARD --}}
+                                    @if($card->category === 'Action Card')
+                        
+                                        <div class="mt-5 rounded-xl bg-blue-50 p-4">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-blue-500">
+                                                Nilai
+                                            </p>
+                        
+                                            <p class="mt-1 font-extrabold text-blue-800">
+                                                {{ $card->value ?? '-' }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                        <div class="mt-5">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                Efek Action
+                                            </p>
+                        
+                                            <p class="mt-1 text-sm leading-6 text-slate-700">
+                                                {{ $card->effect ?: 'Belum ada efek kartu.' }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                    @endif
+                        
+                                    {{-- ITEM CARD --}}
+                                    @if($card->category === 'Item Card')
+                        
+                                        <div class="mt-5 rounded-xl bg-blue-50 p-4">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-blue-500">
+                                                Harga
+                                            </p>
+                        
+                                            <p class="mt-1 font-extrabold text-blue-800">
+                                                {{ $card->price ?? '-' }} Koin
+                                            </p>
+                        
+                                        </div>
+                        
+                                        <div class="mt-5">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                Efek Item
+                                            </p>
+                        
+                                            <p class="mt-1 text-sm leading-6 text-slate-700">
+                                                {{ $card->effect ?: 'Belum ada efek item.' }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                    @endif
+                        
+                                    {{-- RATING BINTANG --}}
+                                    @if(in_array($card->category, ['Character Card', 'Mission Card', 'Action Card']))
+                        
+                                        <div class="mt-5">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                {{ $card->category === 'Character Card' ? 'Rating Karakter' : 'Rating Kartu' }}
+                                            </p>
+                        
+                                            <div class="mt-2 flex items-center gap-1">
+                        
+                                                @for($i = 1; $i <= 5; $i++)
+                        
+                                                    @if($i <= ($card->stars ?? 0))
+                        
+                                                        <span class="material-symbols-outlined text-2xl text-amber-400"
+                                                              style="font-variation-settings: 'FILL' 1;">
+                                                            star
+                                                        </span>
+                        
+                                                    @else
+                        
+                                                        <span class="material-symbols-outlined text-2xl text-slate-300">
+                                                            star
+                                                        </span>
+                        
+                                                    @endif
+                        
+                                                @endfor
+                        
+                                                <span class="ml-2 text-sm font-semibold text-slate-500">
+                                                    {{ $card->stars ?? 0 }}/5
+                                                </span>
+                        
+                                            </div>
+                        
+                                        </div>
+                        
+                                    @endif
+                        
+                                    {{-- DESKRIPSI --}}
+                                    @if($card->description)
+                        
+                                        <div class="mt-5">
+                        
+                                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                                Deskripsi
+                                            </p>
+                        
+                                            <p class="mt-1 text-sm leading-6 text-slate-700">
+                                                {{ $card->description }}
+                                            </p>
+                        
+                                        </div>
+                        
+                                    @endif
+                        
+                                    {{-- TOMBOL KEMBALI --}}
+                                    <button type="button"
+                                        class="close-detail-modal mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800">
+                        
+                                        <span class="material-symbols-outlined text-base">
+                                            arrow_back
+                                        </span>
+                        
+                                        Kembali
+                        
+                                    </button>
+                        
+                                </div>
+                        
+                            </article>
+                        
+                        </template>
 
                     </article>
 
@@ -265,7 +553,7 @@
 
             </div>
 
-            {{-- EMPTY STATE --}}
+            {{-- ================= EMPTY STATE ================= --}}
             <div id="emptyState"
                 class="{{ $cards->isEmpty() ? '' : 'hidden' }} rounded-2xl border border-dashed border-slate-300 px-6 py-12 text-center">
 
@@ -280,12 +568,14 @@
                 <p class="mt-1 text-sm text-slate-500">
                     Kartu yang ditambahkan oleh admin akan muncul di halaman ini.
                 </p>
+
             </div>
 
         </section>
 
-        {{-- INFORMATION NOTE --}}
+        {{-- ================= INFORMATION NOTE ================= --}}
         <section class="mt-6 flex flex-col gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:flex-row sm:items-start">
+
             <span class="material-symbols-outlined text-2xl text-blue-700">
                 info
             </span>
@@ -300,57 +590,28 @@
                     Kartu baru akan otomatis muncul setelah admin menyimpannya.
                 </p>
             </div>
+
         </section>
 
     </div>
 </div>
 
-{{-- DETAIL MODAL --}}
+{{-- =========================================
+     DETAIL MODAL
+========================================== --}}
 <div id="cardModal"
-    class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    role="dialog"
+    aria-modal="true"
+    aria-label="Detail kartu"
+    class="fixed inset-0 z-[9999] hidden items-center justify-center overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm md:p-6">
 
-    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-
-        <div class="mb-5 flex items-start justify-between">
-            <div>
-                <p id="modalSubtitle"
-                    class="text-xs font-bold uppercase tracking-wider text-violet-600">
-                </p>
-
-                <h3 id="modalTitle"
-                    class="mt-1 text-xl font-extrabold text-slate-900">
-                </h3>
-            </div>
-
-            <button type="button" id="closeModal"
-                class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
-                <span class="material-symbols-outlined">close</span>
-            </button>
-        </div>
-
-        <div class="rounded-xl bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Informasi Kartu
-            </p>
-
-            <p id="modalEffect"
-                class="mt-2 text-sm leading-6 text-slate-700">
-            </p>
-
-            <p id="modalExtra"
-                class="mt-3 text-sm font-semibold text-violet-700">
-            </p>
-        </div>
-
-        <button type="button" id="closeModalBottom"
-            class="mt-5 w-full rounded-xl bg-blue-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-800">
-            Tutup
-        </button>
-
+    <div id="modalContent"
+        class="relative my-auto w-full max-w-[1080px] overflow-hidden rounded-[24px] bg-white shadow-2xl">
     </div>
+
 </div>
 
-{{-- JAVASCRIPT --}}
+{{-- ================= JAVASCRIPT ================= --}}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -365,6 +626,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let activeCategory = 'All';
     let activeFaculty = 'All';
 
+    // ================= CATEGORY FILTER =================
     function setCategory(category) {
 
         activeCategory = category;
@@ -380,10 +642,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
             tab.classList.toggle('bg-slate-100', !selected);
             tab.classList.toggle('text-slate-600', !selected);
+
         });
 
-        // Filter fakultas hanya untuk Character Card
-        const showFaculty = category === 'All' || category === 'Character Card';
+        const showFaculty =
+            category === 'All' ||
+            category === 'Character Card';
 
         facultyFilters.classList.toggle('hidden', !showFaculty);
 
@@ -393,13 +657,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
             button.classList.toggle('bg-slate-900', selected);
             button.classList.toggle('text-white', selected);
+
             button.classList.toggle('bg-slate-100', !selected);
             button.classList.toggle('text-slate-600', !selected);
+
         });
 
         filterCards();
     }
 
+    // ================= FILTER CARDS =================
     function filterCards() {
 
         const keyword = searchInput.value.trim().toLowerCase();
@@ -427,12 +694,13 @@ document.addEventListener('DOMContentLoaded', function () {
             card.classList.toggle('hidden', !show);
 
             if (show) visible++;
+
         });
 
         emptyState.classList.toggle('hidden', visible > 0);
     }
 
-    // CATEGORY TABS
+    // ================= CATEGORY TABS =================
     tabs.forEach(tab => {
 
         tab.addEventListener('click', function () {
@@ -441,7 +709,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-    // CATEGORY SUMMARY
+    // ================= CATEGORY SUMMARY =================
     summaryButtons.forEach(button => {
 
         button.addEventListener('click', function () {
@@ -457,7 +725,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-    // FACULTY FILTER
+    // ================= FACULTY FILTER =================
     facultyTabs.forEach(button => {
 
         button.addEventListener('click', function () {
@@ -470,6 +738,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 item.classList.toggle('bg-slate-900', selected);
                 item.classList.toggle('text-white', selected);
+
                 item.classList.toggle('bg-slate-100', !selected);
                 item.classList.toggle('text-slate-600', !selected);
 
@@ -481,44 +750,76 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-    // SEARCH
+    // ================= SEARCH =================
     searchInput.addEventListener('input', filterCards);
 
-    // DETAIL MODAL
+    // ================= DETAIL MODAL =================
     const modal = document.getElementById('cardModal');
+    const modalContent = document.getElementById('modalContent');
 
-    function closeModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+    let lastFocusedButton = null;
+
+    function openModal(button) {
+
+        const cardId = button.dataset.cardId;
+
+        const template = document.getElementById(
+            'card-detail-' + cardId
+        );
+
+        if (!template) return;
+
+        lastFocusedButton = button;
+
+        // Masukkan isi template kartu ke popup
+        modalContent.replaceChildren(
+            template.content.cloneNode(true)
+        );
+
+        // Tampilkan popup
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        // Kunci scroll halaman belakang
+        document.body.classList.add('overflow-hidden');
+
+        // Tombol kembali
+        const backButton = modalContent.querySelector(
+            '.close-detail-modal'
+        );
+
+        if (backButton) {
+            backButton.addEventListener('click', closeModal);
+            backButton.focus();
+        }
+
     }
 
+    function closeModal() {
+
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        document.body.classList.remove('overflow-hidden');
+
+        modalContent.replaceChildren();
+
+        if (lastFocusedButton) {
+            lastFocusedButton.focus();
+        }
+
+    }
+
+    // ================= OPEN DETAIL =================
     document.querySelectorAll('.detail-button').forEach(button => {
 
         button.addEventListener('click', function () {
-
-            document.getElementById('modalTitle').textContent =
-                this.dataset.title;
-
-            document.getElementById('modalSubtitle').textContent =
-                this.dataset.subtitle;
-
-            document.getElementById('modalEffect').textContent =
-                this.dataset.effect;
-
-            document.getElementById('modalExtra').textContent =
-                this.dataset.extra;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
+            openModal(this);
         });
 
     });
 
-    document.getElementById('closeModal').addEventListener('click', closeModal);
-
-    document.getElementById('closeModalBottom').addEventListener('click', closeModal);
-
+    // ================= CLICK OUTSIDE =================
     modal.addEventListener('click', function (event) {
 
         if (event.target === modal) {
@@ -527,15 +828,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
+    // ================= ESCAPE KEY =================
     document.addEventListener('keydown', function (event) {
 
-        if (event.key === 'Escape') {
+        if (
+            event.key === 'Escape' &&
+            !modal.classList.contains('hidden')
+        ) {
             closeModal();
         }
 
     });
 
-    // INITIAL VIEW
+    // ================= INITIAL VIEW =================
     setCategory('All');
 
 });

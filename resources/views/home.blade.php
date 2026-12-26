@@ -168,9 +168,7 @@
                     </div>
 
                     <div class="flex flex-1 flex-col p-5">
-                        <p class="line-clamp-2 text-sm leading-6 text-gray-500">
-                            {{ $character->description ?: 'Belum ada deskripsi karakter.' }}
-                        </p>
+                       
 
                         @if($character->buff)
                             <p class="mt-3 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-gray-700">

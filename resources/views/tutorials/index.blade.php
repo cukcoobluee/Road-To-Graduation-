@@ -96,10 +96,10 @@
 <!-- Category Filter Pills with Horizontal Scrolling -->
 <div class="overflow-x-auto pb-1 scrollbar-none">
 <div class="flex items-center gap-2 min-w-max" id="category-pills">
-<button class="category-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm transition-all flex items-center gap-1.5" data-cat="all" type="button">
-<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+        <button class="category-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md    font-bold shadow-sm transition-all flex items-center gap-1.5" data-cat="all" type="button">
+          <span class="material-symbols-outlined text-[18px]">auto_stories</span>
             Semua Tutorial
-          </button>
+        </button>
 <button class="category-btn px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all flex items-center gap-1.5" data-cat="getting-started" type="button">
 <span class="material-symbols-outlined text-[18px]">explore</span>
             Getting Started (Memulai)
@@ -572,4 +572,3 @@
     });
   });
 </script>
-@endpush
