@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Card;
+use App\Models\CharacterCard;
 
 class CharacterController extends Controller
 {
-    public function show(Card $card)
+    public function show(CharacterCard $card)
     {
-        abort_unless($card->category === 'Character Card', 404);
-
         return view('characters.show', compact('card'));
     }
 }

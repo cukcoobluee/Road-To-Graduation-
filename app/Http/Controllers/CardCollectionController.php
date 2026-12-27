@@ -2,46 +2,58 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Card;
-use Illuminate\Http\Request;
+use App\Models\ActionCard;
+use App\Models\CharacterCard;
+use App\Models\ItemCard;
+use App\Models\MissionCard;
 
 class CardCollectionController extends Controller
 {
     public function index()
     {
-        $cards = Card::latest()->get();
-
         $categories = [
             [
                 'name' => 'Action Card',
+                'model' => ActionCard::class,
                 'description' => 'Kartu aksi untuk memberikan efek khusus selama permainan.',
                 'icon' => 'bolt',
                 'color' => 'amber',
-                'count' => $cards->where('category', 'Action Card')->count(),
             ],
             [
                 'name' => 'Item Card',
+                'model' => ItemCard::class,
                 'description' => 'Kartu perlengkapan yang dapat dibeli menggunakan Koin.',
                 'icon' => 'inventory_2',
                 'color' => 'emerald',
-                'count' => $cards->where('category', 'Item Card')->count(),
             ],
             [
                 'name' => 'Mission Card',
+                'model' => MissionCard::class,
                 'description' => 'Kartu tugas dengan hadiah PP atau Koin.',
                 'icon' => 'assignment',
                 'color' => 'blue',
-                'count' => $cards->where('category', 'Mission Card')->count(),
             ],
             [
                 'name' => 'Character Card',
+                'model' => CharacterCard::class,
                 'description' => 'Kartu karakter dengan kemampuan khusus dari setiap fakultas.',
                 'icon' => 'person',
                 'color' => 'violet',
-                'count' => $cards->where('category', 'Character Card')->count(),
             ],
         ];
 
+        $cards = collect();
+
+        foreach ($categories as $key => $category) {
+            $items = $category['model']::all()->each(
+                fn ($card) => $card->setAttribute('category', $category['name'])
+            );
+
+            $categories[$key]['count'] = $items->count();
+            $cards = $cards->concat($items);
+        }
+
+        $cards = $cards->sortByDesc('created_at')->values();
         $totalCards = $cards->count();
 
         return view('card-collection', compact(

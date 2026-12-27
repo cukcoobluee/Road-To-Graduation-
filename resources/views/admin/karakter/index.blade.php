@@ -146,7 +146,7 @@
 
             <div class="col-xl-3 col-lg-4 col-md-6 card-item"
                  data-category="{{ $card->category }}"
-                 data-search="{{ strtolower($card->name.' '.$card->category.' '.$card->faculty.' '.$card->nickname.' '.$card->buff.' '.$card->value.' '.$card->effect.' '.$card->task) }}">
+                 data-search="{{ strtolower($card->name.' '.$card->category.' '.$card->faculty.' '.$card->nickname.' '.$card->buff.' '.$card->skill.' '.$card->value.' '.$card->effect.' '.$card->task) }}">
 
                 <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
 
@@ -204,6 +204,17 @@
                                 </p>
                             </div>
                     
+                            {{-- BUFF --}}
+                            <div class="bg-light rounded-3 p-3 mb-3">
+                                <small class="text-muted fw-bold d-block">
+                                    BUFF
+                                </small>
+
+                                <p class="mb-0 mt-1">
+                                    {{ $card->buff }}
+                                </p>
+                            </div>
+
                             {{-- SKILL --}}
                             <div class="bg-light rounded-3 p-3 mb-3">
                                 <small class="text-muted fw-bold d-block">
@@ -211,7 +222,7 @@
                                 </small>
                     
                                 <p class="mb-0 mt-1">
-                                    {{ $card->buff }}
+                                    {{ $card->skill }}
                                 </p>
                             </div>
                     
@@ -294,7 +305,6 @@
                         @endif
                     
                         {{-- ================= BINTANG KARTU ================= --}}
-                        @if($card->category !== 'Item Card')
                     
                             <div class="mt-3">
                     
@@ -325,8 +335,7 @@
                                 </div>
                     
                             </div>
-                    
-                        @endif
+
                     
                     </div>
 
@@ -344,6 +353,7 @@
                                     data-faculty="{{ $card->faculty }}"
                                     data-nickname="{{ $card->nickname }}"
                                     data-buff="{{ $card->buff }}"
+                                    data-skill="{{ $card->skill }}"
                                     data-value="{{ $card->value }}"
                                     data-stars="{{ $card->stars }}"
                                     data-effect="{{ $card->effect }}"
@@ -351,7 +361,6 @@
                                     data-price="{{ $card->price }}"
                                     data-reward_type="{{ $card->reward_type }}"
                                     data-reward_amount="{{ $card->reward_amount }}"
-                                    data-description="{{ $card->description }}"
                                     data-image="{{ $card->image ? asset('storage/'.$card->image) : '' }}">
 
                                 <i class="bi bi-pencil-square me-1"></i>
@@ -364,6 +373,7 @@
 
                                 @csrf
                                 @method('DELETE')
+                                <input type="hidden" name="original_category" value="{{ $card->category }}">
 
                                 <button type="submit"
                                         class="btn btn-outline-danger rounded-3">
@@ -455,6 +465,8 @@
             @csrf
 
             <input type="hidden" name="_method" id="formMethod" value="POST">
+            <input type="hidden" name="original_category" id="original_category">
+            <input type="hidden" name="card_id" id="card_id">
 
             {{-- KATEGORI --}}
             <div class="mb-3">
@@ -538,11 +550,19 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Skill</label>
+                    <label class="form-label fw-semibold">Buff</label>
 
                     <input type="text" name="buff" id="buff"
                            class="form-control rounded-3"
-                           placeholder="Contoh: Reroll dadu 1x per giliran">
+                           placeholder="Contoh: +1 langkah">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Skill</label>
+
+                    <textarea name="skill" id="skill"
+                              class="form-control rounded-3" rows="3"
+                              placeholder="Contoh: Reroll dadu 1x per giliran"></textarea>
                 </div>
 
             </div>
@@ -645,7 +665,7 @@
 
             </div>
 
-            {{-- BINTANG CHARACTER, MISSION, ACTION --}}
+            {{-- BINTANG SEMUA KARTU --}}
             <div id="starFields" class="mb-3 d-none">
 
                 <label class="form-label fw-semibold">Bintang Kartu</label>
@@ -808,7 +828,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'Action Card': ['value', 'actionEffect'],
         'Item Card': ['price', 'itemEffect'],
         'Mission Card': ['task', 'reward_type', 'reward_amount'],
-        'Character Card': ['faculty', 'nickname', 'buff']
+        'Character Card': ['faculty', 'nickname', 'buff', 'skill']
     };
 
     function updateCategoryFields() {
@@ -826,7 +846,7 @@ document.addEventListener('DOMContentLoaded', function () {
             input.required = false;
         });
 
-        // Bintang tidak digunakan pada Item Card
+        // Bintang dipakai semua kategori
         const starFields = document.getElementById('starFields');
         const stars = document.getElementById('stars');
 
@@ -853,12 +873,10 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById(id).required = true;
         });
 
-        // Tampilkan bintang selain Item Card
-        if (category.value !== 'Item Card') {
-            starFields.classList.remove('d-none');
-            stars.disabled = false;
-            stars.required = true;
-        }
+        // Tampilkan bintang
+        starFields.classList.remove('d-none');
+        stars.disabled = false;
+        stars.required = true;
     }
 
     category.addEventListener('change', updateCategoryFields);
@@ -872,6 +890,8 @@ document.addEventListener('DOMContentLoaded', function () {
         form.action = "{{ route('admin.karakter.store') }}";
 
         document.getElementById('formMethod').value = 'POST';
+        document.getElementById('original_category').value = '';
+        document.getElementById('card_id').value = '';
         document.getElementById('drawerTitle').innerText = 'Tambah Kartu';
 
         resetSubmitButton(
@@ -893,6 +913,8 @@ document.addEventListener('DOMContentLoaded', function () {
         form.action = `/admin/karakter/${button.dataset.id}`;
 
         document.getElementById('formMethod').value = 'PUT';
+        document.getElementById('original_category').value = button.dataset.category;
+        document.getElementById('card_id').value = button.dataset.id;
         document.getElementById('drawerTitle').innerText = 'Edit Kartu';
 
         resetSubmitButton(
@@ -905,13 +927,13 @@ document.addEventListener('DOMContentLoaded', function () {
             'faculty',
             'nickname',
             'buff',
+            'skill',
             'value',
             'stars',
             'task',
             'price',
             'reward_type',
-            'reward_amount',
-            'description'
+            'reward_amount'
         ];
 
         fields.forEach(field => {
@@ -1105,10 +1127,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Buka kembali form jika validasi Laravel gagal
     @if($errors->any())
-        @php
-            $oldCardId = null;
-        @endphp
-
         openCreateDrawer();
 
         const oldData = @json(session()->getOldInput());
@@ -1135,6 +1153,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Pertahankan mode edit jika validasi gagal saat update
         if (oldData._method === 'PUT') {
+            form.action = `/admin/karakter/${oldData.card_id}`;
             document.getElementById('formMethod').value = 'PUT';
             document.getElementById('drawerTitle').innerText = 'Edit Kartu';
         }

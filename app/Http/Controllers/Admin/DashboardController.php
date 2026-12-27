@@ -3,22 +3,25 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Card;
+use App\Models\ActionCard;
+use App\Models\CharacterCard;
 use App\Models\Guide;
+use App\Models\ItemCard;
+use App\Models\MissionCard;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $totalCard = Card::count();
+        $totalAction = ActionCard::count();
 
-        $totalAction = Card::where('category', 'Action Card')->count();
+        $totalItem = ItemCard::count();
 
-        $totalItem = Card::where('category', 'Item Card')->count();
+        $totalMission = MissionCard::count();
 
-        $totalMission = Card::where('category', 'Mission Card')->count();
+        $totalCharacter = CharacterCard::count();
 
-        $totalCharacter = Card::where('category', 'Character Card')->count();
+        $totalCard = $totalAction + $totalItem + $totalMission + $totalCharacter;
 
         $totalGuides = Guide::count();
 

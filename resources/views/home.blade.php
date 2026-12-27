@@ -146,7 +146,7 @@
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @forelse($characters as $character)
 
-                <article class="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <article class="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"> 
 
                     <div class="relative h-72 overflow-hidden bg-gradient-to-br from-violet-100 to-indigo-100">
                         @if($character->image)

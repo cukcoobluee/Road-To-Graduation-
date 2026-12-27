@@ -3,17 +3,40 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Card;
+use App\Models\ActionCard;
+use App\Models\CharacterCard;
+use App\Models\ItemCard;
+use App\Models\MissionCard;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class CardController extends Controller
 {
+    private const MODELS = [
+        'Character Card' => CharacterCard::class,
+        'Mission Card'   => MissionCard::class,
+        'Action Card'    => ActionCard::class,
+        'Item Card'      => ItemCard::class,
+    ];
+
     // ================= READ =================
     public function index()
     {
-        $cards = Card::latest()->get();
+        $cards = collect();
+
+        foreach (self::MODELS as $category => $model) {
+            $cards = $cards->concat(
+                $model::all()->each(
+                    fn ($card) => $card->setAttribute('category', $category)
+                )
+            );
+        }
+
+        $cards = $cards->sortByDesc('created_at')->values();
 
         return view('admin.karakter.index', compact('cards'));
     }
@@ -21,52 +44,21 @@ class CardController extends Controller
     // ================= VALIDASI =================
     private function validateCard(Request $request): array
     {
-        $validated = $request->validate([
-
+        return $request->validate([
             // UMUM
-            'category' => [
-                'required',
-                Rule::in([
-                    'Character Card',
-                    'Mission Card',
-                    'Action Card',
-                    'Item Card',
-                ]),
-            ],
-
+            'category' => ['required', Rule::in(array_keys(self::MODELS))],
             'name' => 'required|string|max:255',
-
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
 
             // CHARACTER CARD
             'faculty' => [
                 'nullable',
                 'required_if:category,Character Card',
-                Rule::in([
-                    'FIF',
-                    'FIT',
-                    'FIK',
-                    'FKS',
-                    'FRI',
-                    'FTE',
-                    'FK',
-                    'FEB',
-                ]),
+                Rule::in(['FIF', 'FIT', 'FIK', 'FKS', 'FRI', 'FTE', 'FK', 'FEB']),
             ],
-
-            'nickname' => [
-                'nullable',
-                'required_if:category,Character Card',
-                'string',
-                'max:255',
-            ],
-
-            'buff' => [
-                'nullable',
-                'required_if:category,Character Card',
-                'string',
-                'max:255',
-            ],
+            'nickname' => 'nullable|required_if:category,Character Card|string|max:255',
+            'buff' => 'nullable|required_if:category,Character Card|string|max:255',
+            'skill' => 'nullable|required_if:category,Character Card|string',
 
             // MISSION CARD
             'reward_type' => [
@@ -74,142 +66,61 @@ class CardController extends Controller
                 'required_if:category,Mission Card',
                 Rule::in(['PP', 'Koin']),
             ],
-
-            'reward_amount' => [
-                'nullable',
-                'required_if:category,Mission Card',
-                'integer',
-                'min:1',
-            ],
-
-            'task' => [
-                'nullable',
-                'required_if:category,Mission Card',
-                'string',
-            ],
+            'reward_amount' => 'nullable|required_if:category,Mission Card|integer|min:1',
+            'task' => 'nullable|required_if:category,Mission Card|string',
 
             // ACTION CARD
-            'value' => [
-                'nullable',
-                'required_if:category,Action Card',
-                'string',
-                'max:255',
-            ],
+            'value' => 'nullable|required_if:category,Action Card|string|max:255',
 
             // ACTION CARD DAN ITEM CARD
-            'effect' => [
-                'nullable',
-                'required_if:category,Action Card,Item Card',
-                'string',
-            ],
+            'effect' => 'nullable|required_if:category,Action Card,Item Card|string',
 
             // ITEM CARD
-            'price' => [
-                'nullable',
-                'required_if:category,Item Card',
-                'integer',
-                'min:0',
-            ],
+            'price' => 'nullable|required_if:category,Item Card|integer|min:0',
 
             // BINTANG CHARACTER, MISSION, ACTION
-            'stars' => [
-                'nullable',
-                'required_unless:category,Item Card',
-                'integer',
-                'min:1',
-                'max:5',
-            ],
-
-            // DESKRIPSI OPSIONAL
-            'description' => 'nullable|string',
-
+            'stars' => 'nullable|required_unless:category,Item Card|integer|min:1|max:5',
         ], [
-
             'category.required' => 'Kategori kartu wajib dipilih.',
             'category.in' => 'Kategori kartu tidak valid.',
-
             'name.required' => 'Nama kartu wajib diisi.',
-
             'faculty.required_if' => 'Fakultas wajib dipilih.',
             'nickname.required_if' => 'Julukan karakter wajib diisi.',
-            'buff.required_if' => 'Skill karakter wajib diisi.',
-
+            'buff.required_if' => 'Buff karakter wajib diisi.',
+            'skill.required_if' => 'Skill karakter wajib diisi.',
             'reward_type.required_if' => 'Jenis hadiah wajib dipilih.',
             'reward_amount.required_if' => 'Jumlah hadiah wajib diisi.',
             'reward_amount.min' => 'Jumlah hadiah minimal 1.',
             'task.required_if' => 'Syarat misi wajib diisi.',
-
             'value.required_if' => 'Nilai aksi wajib diisi.',
             'effect.required_if' => 'Efek kartu wajib diisi.',
-
             'price.required_if' => 'Harga item wajib diisi.',
             'price.min' => 'Harga item tidak boleh negatif.',
-
             'stars.required_unless' => 'Bintang kartu wajib dipilih.',
             'stars.min' => 'Bintang minimal 1.',
             'stars.max' => 'Bintang maksimal 5.',
-
             'image.image' => 'File harus berupa gambar.',
             'image.mimes' => 'Format gambar harus JPG, PNG, atau WEBP.',
             'image.max' => 'Ukuran gambar maksimal 5 MB.',
+        ]);
+    }
 
+    // Ambil hanya field milik kategori tersebut
+    private function onlyFillable(string $category, array $data): array
+    {
+        $model = self::MODELS[$category];
+
+        return Arr::only($data, (new $model)->getFillable());
+    }
+
+    // Cari kartu berdasarkan kategori asal + ID
+    private function findCard(Request $request, string $id): Model
+    {
+        $request->validate([
+            'original_category' => ['required', Rule::in(array_keys(self::MODELS))],
         ]);
 
-        // ================= RESET FIELD =================
-        // Bersihkan field kategori lain agar tidak tercampur
-
-        $category = $validated['category'];
-
-        // CHARACTER CARD
-        if ($category !== 'Character Card') {
-
-            $validated['faculty'] = null;
-            $validated['nickname'] = null;
-            $validated['buff'] = null;
-
-        }
-
-        // MISSION CARD
-        if ($category !== 'Mission Card') {
-
-            $validated['reward_type'] = null;
-            $validated['reward_amount'] = null;
-            $validated['task'] = null;
-
-        }
-
-        // ACTION CARD
-        if ($category !== 'Action Card') {
-
-            $validated['value'] = null;
-
-        }
-
-        // ACTION DAN ITEM CARD
-        if (!in_array($category, [
-            'Action Card',
-            'Item Card',
-        ])) {
-
-            $validated['effect'] = null;
-
-        }
-
-        // ITEM CARD
-        if ($category !== 'Item Card') {
-
-            $validated['price'] = null;
-
-        }
-
-        // ITEM CARD TIDAK MEMILIKI BINTANG
-        if ($category === 'Item Card') {
-
-            $validated['stars'] = null;
-
-        }
-
-        return $validated;
+        return self::MODELS[$request->input('original_category')]::findOrFail($id);
     }
 
     // ================= CREATE =================
@@ -217,15 +128,13 @@ class CardController extends Controller
     {
         $validated = $this->validateCard($request);
 
-        // UPLOAD GAMBAR
         if ($request->hasFile('image')) {
-
-            $validated['image'] = $request->file('image')
-                ->store('cards', 'public');
-
+            $validated['image'] = $request->file('image')->store('cards', 'public');
         }
 
-        Card::create($validated);
+        $category = $validated['category'];
+
+        self::MODELS[$category]::create($this->onlyFillable($category, $validated));
 
         return redirect()
             ->route('admin.karakter.index')
@@ -233,38 +142,32 @@ class CardController extends Controller
     }
 
     // ================= UPDATE =================
-    public function update(Request $request, Card $karakter)
+    public function update(Request $request, string $karakter)
     {
+        $card = $this->findCard($request, $karakter);
         $validated = $this->validateCard($request);
 
-        // SIMPAN PATH GAMBAR LAMA
-        $oldImage = $karakter->image;
+        $oldImage = $card->image;
 
-        // JIKA ADA GAMBAR BARU
-        if ($request->hasFile('image')) {
+        $validated['image'] = $request->hasFile('image')
+            ? $request->file('image')->store('cards', 'public')
+            : $oldImage;
 
-            $validated['image'] = $request->file('image')
-                ->store('cards', 'public');
+        $category = $validated['category'];
+        $data = $this->onlyFillable($category, $validated);
 
+        if ($category === $request->input('original_category')) {
+            $card->update($data);
         } else {
-
-            // Pertahankan gambar lama
-            $validated['image'] = $oldImage;
-
+            // Kategori diganti: pindahkan ke tabel lain (ID akan berubah)
+            DB::transaction(function () use ($card, $category, $data) {
+                self::MODELS[$category]::create($data);
+                $card->delete();
+            });
         }
 
-        // UPDATE DATA
-        $karakter->update($validated);
-
-        // HAPUS GAMBAR LAMA SETELAH UPDATE BERHASIL
-        if (
-            $request->hasFile('image') &&
-            $oldImage &&
-            $oldImage !== $karakter->image
-        ) {
-
+        if ($request->hasFile('image') && $oldImage) {
             Storage::disk('public')->delete($oldImage);
-
         }
 
         return redirect()
@@ -273,18 +176,15 @@ class CardController extends Controller
     }
 
     // ================= DELETE =================
-    public function destroy(Card $karakter)
+    public function destroy(Request $request, string $karakter)
     {
-        $image = $karakter->image;
+        $card = $this->findCard($request, $karakter);
+        $image = $card->image;
 
-        // HAPUS DATA KARTU
-        $karakter->delete();
+        $card->delete();
 
-        // HAPUS GAMBAR
         if ($image) {
-
             Storage::disk('public')->delete($image);
-
         }
 
         return redirect()

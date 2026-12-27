@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', $card->name . ' | Road To Graduation')
@@ -37,7 +36,7 @@
 
                 {{-- KATEGORI --}}
                 <span class="rounded-full bg-blue-100 px-3 py-1.5 text-xs font-extrabold text-blue-700">
-                    {{ $card->category }}
+                    Character Card
                 </span>
 
                 {{-- NAMA KARAKTER --}}
@@ -63,6 +62,17 @@
                     </p>
                 </div>
 
+                {{-- BUFF KARAKTER --}}
+                <div class="mt-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Buff Karakter
+                    </p>
+
+                    <p class="mt-1 text-sm leading-6 text-slate-700">
+                        {{ $card->buff ?: 'Belum ada buff karakter.' }}
+                    </p>
+                </div>
+
                 {{-- SKILL KARAKTER --}}
                 <div class="mt-5">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -70,7 +80,7 @@
                     </p>
 
                     <p class="mt-1 text-sm leading-6 text-slate-700">
-                        {{ $card->buff ?: 'Belum ada skill karakter.' }}
+                        {{ $card->skill ?: 'Belum ada skill karakter.' }}
                     </p>
                 </div>
 
@@ -107,19 +117,6 @@
 
                     </div>
                 </div>
-
-                {{-- DESKRIPSI --}}
-                @if($card->description)
-                    <div class="mt-5">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
-                            Deskripsi
-                        </p>
-
-                        <p class="mt-1 text-sm leading-6 text-slate-700">
-                            {{ $card->description }}
-                        </p>
-                    </div>
-                @endif
 
                 {{-- TOMBOL KEMBALI --}}
                 <a href="{{ route('home') }}"
