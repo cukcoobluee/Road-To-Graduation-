@@ -301,14 +301,14 @@
                             <div class="mt-auto pt-4">
                                 <button type="button"
                                     class="detail-button block w-full rounded-xl bg-[#F3F5FA] py-2.5 text-center text-sm font-semibold text-[#3563F5] hover:bg-[#3563F5] hover:text-white"
-                                    data-card-id="{{ $card->id }}">
+                                    data-card-id="{{ $loop->iteration }}">
                                     Lihat Detail
                                 </button>
                             </div>
 
                         </div>
                         {{-- DATA DETAIL POPUP --}}
-                        <template id="card-detail-{{ $card->id }}">
+                        <template id="card-detail-{{ $loop->iteration }}">
                         
                             <article class="grid grid-cols-1 overflow-hidden rounded-2xl bg-white md:grid-cols-2">
                         
